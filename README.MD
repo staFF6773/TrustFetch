@@ -30,7 +30,7 @@
 | **5 temas** | `trust`, `ocean`, `ember`, `frost`, `mono` |
 | **Barras de progreso** | Memoria, swap y discos con porcentaje visual |
 | **Secciones modulares** | System, Hardware, Environment, Network, colores |
-| **Logos por distro** | Arch, Debian, Ubuntu, Fedora, NixOS, Gentoo, Manjaro, Endeavour… |
+| **Logos oficiales (Fastfetch)** | Descarga el ASCII oficial desde el repo de fastfetch y lo cachea localmente |
 | **Config TOML** | Activa/desactiva secciones, cambia tema, tagline y campos custom |
 | **Salida JSON** | Integración con scripts y automatización |
 | **Binario único** | Compilado en Rust, optimizado para release (LTO, strip) |
@@ -43,6 +43,20 @@
 - **Linux** (probado en Arch; usa `/etc/os-release`, `/proc`, `/sys`)
 - Terminal con soporte de **colores truecolor** (recomendado)
 - Fuente **Nerd Font** opcional para iconos (`use_icons = true`)
+- (Opcional) **curl** para bajar logos más rápido/compatible (si no existe, usa HTTP interno)
+
+---
+
+## Logos (Fastfetch)
+
+TrustFetch puede mostrar **logos ASCII oficiales** descargándolos desde el repositorio de Fastfetch:
+
+- **Fuente**: `https://github.com/fastfetch-cli/fastfetch/tree/dev/src/logo/ascii`
+- **Descarga**: usa `raw.githubusercontent.com` para obtener `.../<distro>.txt`
+- **Caché**: `~/.cache/trustfetch/logos/` (TTL aprox. 24h)
+- **Fallback**: si no hay red o el logo no existe, usa el logo interno de TrustFetch
+
+Nota: algunos logos de fastfetch incluyen marcadores de color (`$1`, `$2`, `${...}`); TrustFetch los limpia antes de renderizar para que el ASCII se vea bien con el tema.
 
 ---
 
@@ -238,7 +252,7 @@ cargo run -- --theme frost
 
 ## Licencia
 
-[MIT](LICENSE) — libre para usar, modificar y distribuir.
+[GNU GPLv3](LICENSE).
 
 ---
 
