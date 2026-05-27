@@ -1,0 +1,29 @@
+[package]
+name = "trustfetch"
+version = "0.1.0"
+edition = "2021"
+description = "Professional system information tool — fast, elegant, trustworthy"
+license = "MIT"
+repository = "https://github.com/trustfetch/trustfetch"
+keywords = ["fetch", "neofetch", "system-info", "cli"]
+categories = ["command-line-utilities"]
+
+[[bin]]
+name = "trustfetch"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+colored = "3"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sysinfo = "0.33"
+toml = "0.8"
+whoami = "1"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+opt-level = 3

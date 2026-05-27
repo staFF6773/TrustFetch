@@ -1,0 +1,27 @@
+# TrustFetch configuration
+# Copy to ~/.config/trustfetch/config.toml
+
+[display]
+show_logo = true
+compact = false
+bar_width = 18
+use_icons = true
+title = "TrustFetch"
+
+[theme]
+# trust | ocean | ember | frost | mono
+preset = "trust"
+
+[sections]
+system = true
+hardware = true
+software = true
+network = true
+colors = true
+
+[custom]
+tagline = "Reliable system insight"
+
+# [[custom.fields]]
+# label = "Editor"
+# command = "which nvim 2>/dev/null || which vim"
