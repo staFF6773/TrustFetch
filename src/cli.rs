@@ -27,7 +27,7 @@ pub struct Cli {
     pub no_logo: bool,
 
     /// Compact layout (fewer separators)
-    #[arg(short, long)]
+    #[arg(short = 'm', long)]
     pub compact: bool,
 
     /// Write example config to ~/.config/trustfetch/config.toml

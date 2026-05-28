@@ -4,6 +4,8 @@ use std::path::PathBuf;
 use std::process::Command;
 use std::time::{Duration, SystemTime};
 
+use crate::config::LogoConfig;
+
 const FASTFETCH_RAW_BASE: &str =
     "https://raw.githubusercontent.com/fastfetch-cli/fastfetch/dev/src/logo/ascii";
 const CACHE_MAX_AGE: Duration = Duration::from_secs(60 * 60 * 24);
@@ -17,6 +19,91 @@ pub fn lines_for_distro(id: &str) -> Vec<String> {
         .iter()
         .map(|line| (*line).to_string())
         .collect()
+}
+
+pub fn lines_for_config(logo: &LogoConfig, distro_id: &str) -> Vec<String> {
+    match logo.source.to_lowercase().as_str() {
+        "distro" => lines_for_distro(distro_id),
+        "ascii_file" | "file" | "ascii" => {
+            let Some(path) = logo.path.as_deref() else {
+                return vec![];
+            };
+            load_ascii_file(path)
+        }
+        "image" => {
+            let Some(path) = logo.path.as_deref() else {
+                return vec![];
+            };
+            render_image_with_chafa(path, logo.width, logo.height, logo.format.as_deref())
+        }
+        _ => lines_for_distro(distro_id),
+    }
+}
+
+fn load_ascii_file(path: &str) -> Vec<String> {
+    let raw = fs::read_to_string(path).unwrap_or_default();
+    raw.lines().map(|l| l.to_string()).collect()
+}
+
+fn render_image_with_chafa(path: &str, width: Option<u16>, height: Option<u16>, format: Option<&str>) -> Vec<String> {
+    // We rely on an external renderer to keep TrustFetch lightweight.
+    // If chafa isn't available or fails, we fall back to empty (info-only).
+    let mut cmd = Command::new("chafa");
+    
+    let fmt = format.unwrap_or("symbols");
+    let is_high_res = fmt != "symbols";
+
+    cmd.arg(format!("--format={fmt}"));
+    if is_high_res {
+        cmd.arg("--relative=off");
+    } else {
+        cmd.arg("--colors=full");
+        cmd.arg("--dither=none");
+    }
+
+    let (w_val, h_val) = match (width, height) {
+        (Some(w), Some(h)) => (Some(w), Some(h)),
+        (Some(w), None) => {
+            if is_high_res {
+                (Some(w), Some(16)) // Default height to 16 for high-res
+            } else {
+                (Some(w), None)
+            }
+        }
+        (None, Some(h)) => (Some(32), Some(h)),
+        (None, None) => {
+            if is_high_res {
+                (Some(32), Some(16))
+            } else {
+                (Some(32), None)
+            }
+        }
+    };
+
+    if let (Some(w), Some(h)) = (w_val, h_val) {
+        cmd.arg(format!("--size={w}x{h}"));
+    } else if let Some(w) = w_val {
+        cmd.arg(format!("--size={w}x0"));
+    } else if let Some(h) = h_val {
+        cmd.arg(format!("--size=0x{h}"));
+    }
+
+    let output = cmd.arg(path).output();
+    let Ok(output) = output else {
+        return vec![];
+    };
+    if !output.status.success() {
+        return vec![];
+    }
+    let stdout = String::from_utf8_lossy(&output.stdout).to_string();
+    if is_high_res {
+        vec![stdout]
+    } else {
+        stdout
+            .lines()
+            .map(|l| l.trim_end_matches('\r').to_string())
+            .collect()
+    }
 }
 
 fn load_fastfetch_logo(id: &str) -> Option<Vec<String>> {

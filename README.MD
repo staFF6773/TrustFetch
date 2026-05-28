@@ -65,7 +65,7 @@ Nota: algunos logos de fastfetch incluyen marcadores de color (`$1`, `$2`, `${..
 ### Desde el código fuente
 
 ```bash
-git clone https://github.com/tu-usuario/TrustFetch.git
+git clone https://github.com/staFF6773/TrustFetch.git
 cd TrustFetch
 cargo build --release
 ```
@@ -124,8 +124,22 @@ bar_width = 18
 use_icons = true
 title = "TrustFetch"
 
+[logo]
+source = "distro"           # distro | ascii_file | image
+# path = "/ruta/logo.txt"   # ascii_file
+# path = "/ruta/logo.png"   # image (usa `chafa` si está instalado)
+# width = 32                # image (celdas)
+# height = 16               # image (celdas)
+padding_right = 3
+
 [theme]
 preset = "trust"   # trust | ocean | ember | frost | mono
+# [theme.colors]            # overrides opcionales (hex o [r,g,b])
+# accent = "#D4AF37"
+
+# [themes.cyber]            # theme nombrado: usa `preset = "cyber"`
+# accent = "#00E5FF"
+# label = "#B2FF59"
 
 [sections]
 system = true

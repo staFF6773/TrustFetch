@@ -8,9 +8,53 @@ bar_width = 18
 use_icons = true
 title = "TrustFetch"
 
+[logo]
+# source = "distro" | "ascii_file" | "image"
+# - distro: usa logos oficiales (fastfetch) según tu distro (con caché) + fallback interno
+# - ascii_file: lee un ASCII desde un archivo local
+# - image: renderiza una imagen usando `chafa` (si está instalado)
+source = "distro"
+# path = "/ruta/al/logo.txt"      # requerido para ascii_file
+# path = "/ruta/al/logo.png"      # requerido para image
+# width = 32                      # solo image (celdas de terminal)
+# height = 16                     # solo image (celdas de terminal)
+# format = "symbols"              # solo image (symbols | kitty | sixels | iterm, por defecto: symbols)
+padding_right = 3
+
+# Alineación y posicionamiento del logo/imagen:
+# position: "left" (por defecto), "right", "top", "bottom"
+position = "left"
+# vertical_align: "top" (por defecto), "center", "bottom"
+vertical_align = "top"
+# Desplazamiento horizontal (número de espacios antes de dibujar el logo)
+x_offset = 0
+# Desplazamiento vertical (número de líneas vacías arriba de todo el logo)
+y_offset = 0
+
 [theme]
 # trust | ocean | ember | frost | mono
 preset = "trust"
+# Colores custom (opcional). Formato: "#RRGGBB" o [r, g, b]
+# [theme.colors]
+# accent = "#D4AF37"
+# label = [100, 181, 246]
+# value = "#ECEFF4"
+# muted = "#6C757D"
+# bar_fill = "#D4AF37"
+# bar_empty = "#2D3440"
+# logo = "#D4AF37"
+# header = "#64B5F6"
+
+# Themes nombrados (opcional). Puedes referenciarlos con `theme.preset = "<nombre>"`
+# [themes.cyber]
+# accent = "#00E5FF"
+# label = "#B2FF59"
+# value = "#E0F7FA"
+# muted = "#546E7A"
+# bar_fill = "#00BCD4"
+# bar_empty = "#263238"
+# logo = "#00E5FF"
+# header = "#B2FF59"
 
 [sections]
 system = true
